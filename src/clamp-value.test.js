@@ -18,3 +18,9 @@ test('missing or non-numeric input is null', () => {
   assert.equal(clampValue(undefined, 0, 100), null);
   assert.equal(clampValue(NaN, 0, 100), null);
 });
+
+test('bounds given the wrong way round are swapped', () => {
+  assert.equal(clampValue(130, 100, 0), 100);
+  assert.equal(clampValue(-5, 100, 0), 0);
+  assert.equal(clampValue(42, 100, 0), 42);
+});
