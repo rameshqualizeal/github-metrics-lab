@@ -15,3 +15,8 @@ test('rows without a group or a number are skipped', () => {
   const rows = [{ repo: 'web', merged: 1 }, { merged: 5 }, { repo: 'api', merged: 'x' }];
   assert.deepEqual(sumByKey(rows, 'repo', 'merged'), { web: 1 });
 });
+
+test('empty or missing input gives no totals', () => {
+  assert.deepEqual(sumByKey([], 'repo', 'merged'), {});
+  assert.deepEqual(sumByKey(undefined, 'repo', 'merged'), {});
+});
