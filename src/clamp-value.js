@@ -8,10 +8,11 @@
 /**
  * @param {number | null | undefined} value
  * @param {number} min lower bound (inclusive)
- * @param {number} max upper bound (inclusive)
+ * @param {number} max upper bound (inclusive); swapped with min when smaller
  * @returns {number | null}
  */
 export function clampValue(value, min, max) {
   if (!Number.isFinite(value)) return null;
-  return Math.min(Math.max(value, min), max);
+  const [low, high] = min <= max ? [min, max] : [max, min];
+  return Math.min(Math.max(value, low), high);
 }
